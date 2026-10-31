@@ -1,0 +1,96 @@
+{
+  "audio": "pixel/suara-video-1.mp3",
+  "watermark": "pagarnusa_buana",
+  "thumbnail": {
+    "seconds": 1.5,
+    "background": "arena",
+    "kicker": "Sejarah Berdirinya",
+    "lines": ["Pagar", "Nusa"]
+  },
+  "bgm": {
+    "file": "pixel/audio/bgm-8bit-traditional-epic.wav",
+    "volume": [
+      { "time": 0, "volume": 0.3 },
+      { "time": 8, "volume": 0.3 },
+      { "time": 15, "volume": 0.5 },
+      { "time": 19.6, "volume": 0.5 },
+      { "time": 20.4, "volume": 0.28 },
+      { "time": 104.7, "volume": 0.28 },
+      { "time": 105.6, "volume": 0.34 },
+      { "time": 115.2, "volume": 0.38 },
+      { "time": 118.4, "volume": 0 }
+    ]
+  },
+  "sfx": [
+    { "time": 16.61, "file": "pixel/audio/impact-hit.wav", "volume": 0.7 },
+    { "time": 16.61, "file": "pixel/audio/gong-8bit.wav", "volume": 0.5 },
+    { "time": 41.63, "file": "pixel/audio/blip.wav", "volume": 0.3 },
+    { "time": 51.74, "file": "pixel/audio/blip.wav", "volume": 0.3 },
+    { "time": 65.39, "file": "pixel/audio/blip.wav", "volume": 0.3 },
+    { "time": 71.7, "file": "pixel/audio/impact-hit.wav", "volume": 0.3 },
+    { "time": 98.91, "file": "pixel/audio/gong-8bit.wav", "volume": 0.4 }
+  ],
+  "initialBackground": "arena",
+  "backgroundRules": [
+    { "background": "tebuireng", "keywords": ["27 September", "Tebuireng"] },
+    { "background": "lirboyo", "keywords": ["Lirboyo"] },
+    { "background": "pbnu", "keywords": ["16 Juli", "PBNU"] },
+    { "background": "arena", "keywords": ["kiai sepuh", "Sampai jumpa"] },
+    { "background": "ijazah", "keywords": ["semboyan"] },
+    { "background": "pesantren", "keywords": ["Sayangnya", "tujuan suci"] }
+  ],
+  "poses": [
+    { "start": 0, "pose": "attack" },
+    { "start": 8.19, "pose": "talking" },
+    { "start": 16.61, "pose": "attack" },
+    { "start": 20.41, "pose": "talking" },
+    { "start": 97.91, "pose": "attack" },
+    { "start": 105.13, "pose": "talking" }
+  ],
+  "impacts": [16.61],
+  "title": { "start": 16.61, "end": 19.62, "lines": ["PAGAR", "NUSA"] },
+  "fadeOutStart": 118.05,
+  "banners": [
+    { "start": 20.41, "label": "1", "title": "Keprihatinan Ulama" },
+    { "start": 41.63, "label": "2", "title": "27 September 1985" },
+    { "start": 51.74, "label": "2", "title": "3 Januari 1986" },
+    { "start": 65.39, "label": "2", "title": "16 Juli 1986" },
+    { "start": 73.28, "label": "3", "title": "Para Pemrakarsa" },
+    { "start": 82.57, "label": "3", "title": "Ketua Umum Pertama" },
+    { "start": 93.05, "label": "3", "title": "Ketua Umum Saat Ini" },
+    { "start": 97.91, "label": "4", "title": "Laa Ghaaliba Illa Billah" },
+    { "start": 105.13, "label": "4", "title": "Tujuan Suci" },
+    { "start": 115.64, "label": "", "title": "" }
+  ],
+  "captions": [
+    { "start": 0.0, "end": 1.69, "text": "Pernahkah kalian membayangkan," },
+    { "start": 2.08, "end": 7.57, "text": "bagaimana para kiai dan santri menjaga keutuhan bangsa ini dari balik kokohnya tembok pesantren?" },
+    { "start": 8.19, "end": 14.67, "text": "Di masa lalu, pencak silat adalah urat nadi sekaligus benteng pertahanan tak terpisahkan dari para ulama kita." },
+    { "start": 15.25, "end": 17.51, "text": "Inilah sejarah lahirnya Pagar Nusa," },
+    { "start": 17.77, "end": 19.62, "text": "sang benteng Nahdlatul Ulama." },
+    { "start": 20.41, "end": 24.29, "text": "Sayangnya, pada awal tahun 1980-an," },
+    { "start": 24.62, "end": 26.56, "text": "para kiai dan ulama prihatin." },
+    { "start": 27.07, "end": 30.22, "text": "Ilmu bela diri di lingkungan pesantren perlahan mulai meredup." },
+    { "start": 30.73, "end": 36.26, "text": "Apalagi, saat itu setiap pesantren memiliki aliran silatnya masing-masing yang berdiri sendiri." },
+    { "start": 36.76, "end": 40.95, "text": "Diperlukan satu wadah pemersatu untuk mengikat kembali kekuatan tersebut." },
+    { "start": 41.63, "end": 46.61, "text": "Merespons hal itu, pada 27 September 1985," },
+    { "start": 47.0, "end": 51.22, "text": "para kiai dan pendekar berkumpul di Pondok Pesantren Tebuireng, Jombang." },
+    { "start": 51.74, "end": 57.92, "text": "Pertemuan ini berlanjut pada 3 Januari 1986 di Ponpes Lirboyo, Kediri." },
+    { "start": 58.46, "end": 59.92, "text": "Pada momen krusial inilah," },
+    { "start": 60.19, "end": 64.64, "text": "nama Ikatan Pencak Silat Nahdlatul Ulama Pagar Nusa resmi disepakati." },
+    { "start": 65.39, "end": 69.64, "text": "Hingga akhirnya, pada 16 Juli 1986," },
+    { "start": 70.0, "end": 72.61, "text": "PBNU secara resmi mengesahkannya." },
+    { "start": 73.28, "end": 76.44, "text": "Sejarah besar ini diprakarsai oleh para kiai sepuh," },
+    { "start": 76.79, "end": 78.88, "text": "di antaranya Kiai Haji Suharbillah," },
+    { "start": 79.3, "end": 82.05, "text": "Kiai Haji Mustofa Bisri, dan Gus Maksum." },
+    { "start": 82.57, "end": 85.97, "text": "Gus Maksum atau Kiai Haji Abdullah Maksum Jauhari" },
+    { "start": 86.24, "end": 92.56, "text": "menjadi ketua umum pertama yang memimpin dari tahun 1986 hingga 2003." },
+    { "start": 93.05, "end": 97.15, "text": "Kini, estafet perjuangan itu diteruskan oleh Gus Nabil Haroen." },
+    { "start": 97.91, "end": 104.67, "text": "Membawa semboyan Laa Ghaaliba Illa Billah, yang berarti tidak ada yang menang kecuali atas pertolongan Allah." },
+    { "start": 105.13, "end": 107.26, "text": "Pagar Nusa memiliki tujuan suci:" },
+    { "start": 107.69, "end": 110.15, "text": "menjaga para kiai, menjaga ulama," },
+    { "start": 110.42, "end": 112.65, "text": "membentengi pesantren, dan pastinya" },
+    { "start": 112.92, "end": 115.18, "text": "mempertahankan keutuhan NKRI." },
+    { "start": 115.64, "end": 118.05, "text": "Sampai jumpa di kisah sejarah selanjutnya." }
+  ]
+}
