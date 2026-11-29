@@ -1,6 +1,6 @@
 import { AbsoluteFill, Still } from "remotion";
 import { Background } from "./Background";
-import { narration } from "./narration";
+import { EpisodeId, episodes } from "./narration";
 import {
   GREEN,
   GREEN_BRIGHT,
@@ -14,7 +14,10 @@ const WIDTH = 1080;
 const PRESENTER_TOP = 880;
 const PIXEL = 8;
 
-export const Thumbnail: React.FC = () => {
+type Props = { episode: EpisodeId };
+
+export const Thumbnail: React.FC<Props> = ({ episode }) => {
+  const narration = episodes[episode];
   const { background, kicker, lines } = narration.thumbnail;
 
   return (
@@ -73,13 +76,22 @@ export const Thumbnail: React.FC = () => {
   );
 };
 
-export const ThumbnailStill = () => {
-  return (
-    <Still
-      id="PagarNusaThumbnail"
-      component={Thumbnail}
-      width={WIDTH}
-      height={1920}
-    />
-  );
-};
+const STILLS: { id: string; episode: EpisodeId }[] = [
+  { id: "PagarNusaThumbnail", episode: "ep1" },
+  { id: "PagarNusaEp2Thumbnail", episode: "ep2" },
+];
+
+export const ThumbnailStills = () => (
+  <>
+    {STILLS.map(({ id, episode }) => (
+      <Still
+        key={id}
+        id={id}
+        component={Thumbnail}
+        width={WIDTH}
+        height={1920}
+        defaultProps={{ episode }}
+      />
+    ))}
+  </>
+);

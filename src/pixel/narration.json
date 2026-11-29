@@ -1,8 +1,8 @@
 {
   "audio": "pixel/suara-video-1.mp3",
   "watermark": "pagarnusa_buana",
+  "level": 1,
   "thumbnail": {
-    "seconds": 1.5,
     "background": "arena",
     "kicker": "Sejarah Berdirinya",
     "lines": ["Pagar", "Nusa"]

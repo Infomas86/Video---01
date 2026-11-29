@@ -1,13 +1,13 @@
 import { MyComposition } from "./Composition";
-import { PixelComposition } from "./pixel/PixelVideo";
-import { ThumbnailStill } from "./pixel/Thumbnail";
+import { PixelCompositions } from "./pixel/PixelVideo";
+import { ThumbnailStills } from "./pixel/Thumbnail";
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
       <MyComposition />
-      <PixelComposition />
-      <ThumbnailStill />
+      <PixelCompositions />
+      <ThumbnailStills />
     </>
   );
 };

@@ -344,7 +344,283 @@ const buildBackgrounds = () => {
   save("clouds", clouds);
 };
 
+// Episode 2 (Gus Maksum). Names ending in -1 are the second animation frame.
+const stars = (c, count, maxY, seed) => {
+  let s = seed;
+  const next = () => (s = (s * 9301 + 49297) % 233280);
+  for (let i = 0; i < count; i++) {
+    const x = next() % c.width;
+    const y = next() % maxY;
+    c.px(x, y, "#FFF6C8");
+    if (i % 7 === 0) c.px(x + 1, y, "#FFF6C8");
+  }
+};
+
+// Roof that narrows row by row from `bottom` up to `top`.
+const roof = (c, cx, top, bottom, topWidth, bottomWidth, color, line) => {
+  for (let y = top; y < bottom; y++) {
+    const w = Math.round(topWidth + ((bottomWidth - topWidth) * (y - top)) / (bottom - top));
+    c.rect(cx - Math.floor(w / 2), y, w, 1, (y - top) % 5 === 4 ? line : color);
+  }
+};
+
+const pine = (c, cx, base, h, color) => {
+  c.rect(cx - 1, base - 8, 3, 8, "#5B3A21");
+  for (let i = 0; i < h; i++) {
+    const w = 1 + Math.floor((i % (h / 3)) * 0.9) + Math.floor(i / (h / 3)) * 3;
+    c.rect(cx - Math.floor(w / 2), base - 8 - h + i, w, 1, color);
+  }
+};
+
+const palm = (c, cx, base, h, sway) => {
+  for (let y = 0; y < h; y++) c.rect(cx + Math.round((y / h) * sway * 2), base - y, 4, 1, y % 6 === 0 ? "#5B3A21" : "#7A5230");
+  const tx = cx + sway * 2 + 2;
+  const ty = base - h;
+  [[-1, 0], [1, 0], [-1, 1], [1, 1], [-1, -1], [1, -1]].forEach(([dx, dy]) => {
+    for (let i = 1; i <= 9; i++) {
+      const droop = dy * 2 + Math.floor((i * i) / 18) + (dx > 0 ? sway : -sway) * (i > 5 ? 1 : 0);
+      c.rect(tx + dx * i * 2, ty + droop + dy * i, 3, 2, i % 2 ? "#2C8A45" : "#1F6B38");
+    }
+  });
+  c.disc(tx, ty + 2, 2, "#6B4A2A");
+};
+
+// Dithered mist: every other pixel, so it reads as see-through haze.
+const mist = (c, y, height, shift, color) => {
+  for (let k = 0; k < 8; k++) {
+    const x0 = ((k * 53 + shift) % (c.width + 60)) - 30;
+    for (let j = 0; j < height; j++) {
+      for (let i = (j % 2); i < 46; i += 2) c.px(x0 + i, y + j + (k % 3) * 3, color);
+    }
+  }
+};
+
+const santri = (c, x, base, facing) => {
+  const ink = "#16161C";
+  c.disc(x, base - 30, 4, ink);
+  c.rect(x - 4, base - 26, 9, 13, ink);
+  c.rect(x - 4, base - 15, 9, 2, "#37E05A");
+  c.rect(x - 9, base - 13, 6, 3, ink);
+  c.rect(x + 4, base - 13, 6, 3, ink);
+  c.rect(x - 11, base - 10, 4, 10, ink);
+  c.rect(x + 8, base - 10, 4, 10, ink);
+  c.rect(x + facing * 5, base - 24, 10 * facing, 3, ink);
+};
+
+const pesantrenSilhouette = (c, cx, base, color, light) => {
+  c.rect(cx - 62, base - 62, 124, 62, color);
+  c.disc(cx, base - 62, 34, color, base - 62);
+  c.rect(cx - 1, base - 106, 3, 10, color);
+  [-84, 72].forEach((dx) => {
+    c.rect(cx + dx, base - 118, 12, 118, color);
+    c.disc(cx + dx + 6, base - 118, 8, color, base - 118);
+  });
+  [-44, -22, 22, 44].forEach((dx) => c.rect(cx + dx - 4, base - 40, 8, 12, light));
+};
+
+const drawPadepokan = (flicker) => {
+  const c = new Canvas(WIDTH, HEIGHT);
+  c.sky(["#0B1030", "#141B45", "#1E2658", "#2B3470"], HORIZON);
+  stars(c, 70, 200, 7);
+  c.disc(212, 98, 18, "#FFF2B0");
+  c.disc(220, 92, 16, "#141B45");
+  c.disc(40, HORIZON + 30, 80, "#141A35", HORIZON);
+  c.disc(230, HORIZON + 40, 95, "#10162E", HORIZON);
+  roof(c, 135, 132, 168, 40, 210, "#5A2A1A", "#3E1D12");
+  roof(c, 135, 168, 182, 230, 262, "#6B3320", "#3E1D12");
+  [36, 88, 182, 234].forEach((x) => c.rect(x - 3, 182, 6, HORIZON - 190, "#6B4226"));
+  c.rect(20, HORIZON - 10, 230, 10, "#7A5A3A");
+  c.ground(HORIZON, "#4A3220", "#3A2618");
+  [18, 250].forEach((x) => {
+    c.rect(x, 196, 4, HORIZON - 196, "#6B4A2A");
+    c.rect(x - 3, 191, 10, 5, "#3A2A1C");
+    if (flicker) {
+      c.rect(x - 2, 178, 8, 13, "#FF6A1E");
+      c.rect(x, 172, 4, 9, "#FFD24A");
+    } else {
+      c.rect(x - 1, 181, 6, 10, "#FF8A1E");
+      c.rect(x + 1, 176, 2, 8, "#FFE066");
+    }
+  });
+  return c;
+};
+
+const drawDesa = (sway) => {
+  const c = new Canvas(WIDTH, HEIGHT);
+  c.sky(["#5AB0E8", "#7CC2EE", "#A3D6F3", "#C9E8F8"], HORIZON);
+  c.disc(60, HORIZON + 60, 120, "#6F9FB8", HORIZON);
+  c.disc(220, HORIZON + 50, 110, "#7FAEC6", HORIZON);
+  c.ground(HORIZON, "#6DBB45", "#5AA83A");
+  for (let y = HORIZON + 10; y < HEIGHT; y += 14) c.rect(0, y, WIDTH, 2, "#4E9632");
+  c.rect(8, 206, 58, 46, "#C9A06A");
+  for (let x = 10; x < 64; x += 4) c.rect(x, 208, 1, 42, "#B08850");
+  roof(c, 37, 170, 206, 22, 74, "#8B3A1E", "#6A2A14");
+  c.rect(30, 222, 14, 30, "#5A3A22");
+  c.rect(206, 214, 50, 38, "#E8E0C8");
+  c.rect(200, 206, 62, 8, "#3F6E2A");
+  c.rect(214, 196, 34, 10, "#3F6E2A");
+  c.rect(226, 188, 10, 8, "#3F6E2A");
+  c.rect(224, 228, 14, 24, "#6B4A2A");
+  palm(c, 96, HORIZON, 150, sway);
+  palm(c, 182, HORIZON, 130, -sway);
+  palm(c, 258, HORIZON, 100, sway);
+  return c;
+};
+
+const drawKembara = () => {
+  const c = new Canvas(WIDTH * 4, HEIGHT);
+  c.sky(["#7EC4EE", "#9ED3F2", "#C2E3F6"], HORIZON);
+  [[300, 150], [520, 180], [760, 140], [1000, 160]].forEach(([x, r]) => c.disc(x, HORIZON + 30, r, "#6C8CA8", HORIZON));
+  c.ground(HORIZON, "#4E9A3E", "#428A34");
+  // Screen 1: pine forest.
+  for (let x = 8; x < 270; x += 22) pine(c, x, HORIZON, 60 + (x % 3) * 14, x % 2 ? "#1F5E2A" : "#2A7034");
+  // Screen 2: foot of the mountain.
+  c.disc(405, HORIZON + 20, 130, "#4E7A5A", HORIZON);
+  c.disc(405, HORIZON + 20, 100, "#5A8A64", HORIZON);
+  [292, 318, 494, 520].forEach((x) => pine(c, x, HORIZON, 70, "#1F5E2A"));
+  // Screen 3: waterfall from a cliff.
+  c.rect(590, 110, 110, HORIZON - 110, "#6B6258");
+  for (let y = 114; y < HORIZON; y += 9) c.rect(592 + (y % 18), y, 20, 2, "#584F46");
+  c.rect(630, 110, 24, HORIZON - 110, "#BFE8FF");
+  for (let y = 112; y < HORIZON; y += 6) c.rect(634 + (y % 12), y, 2, 4, "#FFFFFF");
+  c.rect(604, HORIZON - 4, 76, 8, "#8FD3F5");
+  [560, 728, 752].forEach((x) => c.tree(x, HORIZON, 70));
+  // Screen 4: rolling hills and bamboo.
+  c.disc(940, HORIZON + 60, 140, "#3E8B3A", HORIZON);
+  [830, 836, 842, 1040, 1046, 1052].forEach((x, i) => {
+    c.rect(x, HORIZON - 120 + (i % 3) * 8, 3, 120 - (i % 3) * 8, "#7FA83A");
+    for (let y = HORIZON - 116; y < HORIZON; y += 12) c.rect(x, y, 3, 1, "#5A7A2A");
+  });
+  // A footpath winds through every screen.
+  for (let y = HORIZON; y < HEIGHT; y++) {
+    for (let s = 0; s < 4; s++) {
+      const cx = s * WIDTH + 135 + Math.round(30 * Math.sin(y / 20 + s));
+      c.rect(cx - 14, y, 28, 1, "#C9A06A");
+    }
+  }
+  return c;
+};
+
+const drawKabut = (shift) => {
+  const c = new Canvas(WIDTH, HEIGHT);
+  c.sky(["#05070F", "#0A0F1E", "#111830", "#1A2240"], HORIZON);
+  stars(c, 90, 220, 3);
+  [[30, 110], [62, 80]].forEach(([x, size]) => {
+    c.rect(x - 3, HORIZON - size, 6, size, "#0B0F18");
+    c.disc(x, HORIZON - size, Math.round(size / 3), "#0E1420");
+  });
+  c.ground(HORIZON, "#161A24", "#10131A");
+  c.rect(200, 200, 58, 52, "#2A2420");
+  roof(c, 229, 176, 200, 20, 70, "#3A2E26", "#2A2018");
+  c.rect(214, 216, 14, 14, "#FFB347");
+  c.rect(218, 220, 6, 6, "#FFE59A");
+  mist(c, 150, 8, shift, "#5A6478");
+  mist(c, 205, 8, shift + 90, "#5A6478");
+  mist(c, 244, 10, shift + 40, "#6A7488");
+  return c;
+};
+
+const drawAula = () => {
+  const c = new Canvas(WIDTH, HEIGHT);
+  c.rect(0, 0, WIDTH, HORIZON, "#E9DCC0");
+  for (let x = 0; x < WIDTH; x += 18) c.rect(x, 0, 1, 190, "#DCCBA8");
+  c.rect(0, 190, WIDTH, 62, "#B8905E");
+  for (let x = 4; x < WIDTH; x += 12) c.rect(x, 192, 1, 58, "#9A7444");
+  [14, 246].forEach((x) => c.rect(x, 0, 10, HORIZON, "#C8B48E"));
+  [70, 200].forEach((x) => {
+    c.rect(x, 0, 1, 40, "#5A3A22");
+    c.rect(x - 4, 40, 9, 6, "#FFE066");
+  });
+  c.rect(30, 90, 210, 44, "#0B6B2A");
+  c.rect(34, 94, 202, 36, "#138A3A");
+  [[52, 102], [52, 116]].forEach(([x0, y]) => {
+    for (let x = x0; x < 220; x += 8) if ((x + y) % 24 !== 0) c.rect(x, y, 6, 6, "#FFFFFF");
+  });
+  c.ground(HORIZON, "#8C5A34", "#7A4C2A");
+  c.rect(10, 206, 250, 10, "#5A3A22");
+  [14, 254].forEach((x) => c.rect(x, 216, 4, 36, "#3A2414"));
+  for (let i = 0; i < 3; i++) {
+    [16 + i * 16, 210 + i * 16].forEach((x) => {
+      c.rect(x, 226, 10, 14, "#2A6B3A");
+      c.rect(x, 240, 10, 3, "#1E4E2A");
+      c.rect(x + 1, 243, 2, 9, "#1E4E2A");
+      c.rect(x + 7, 243, 2, 9, "#1E4E2A");
+    });
+  }
+  return c;
+};
+
+const drawLatihan = () => {
+  const c = new Canvas(WIDTH, HEIGHT);
+  c.sky(["#86C9F2", "#A7D8F4", "#D0EBF8"], HORIZON);
+  c.tree(20, 180, 80);
+  c.tree(250, 176, 90);
+  c.rect(0, 176, WIDTH, 76, "#F1EDE0");
+  roof(c, 135, 158, 176, 250, 280, "#8B3A1E", "#6A2A14");
+  for (let x = 12; x < WIDTH; x += 30) c.rect(x, 196, 12, 22, "#3B6E8F");
+  c.ground(HORIZON, "#D9C49A", "#C9B48A");
+  santri(c, 26, HORIZON + 26, 1);
+  santri(c, 54, HORIZON + 40, 1);
+  santri(c, 218, HORIZON + 40, -1);
+  santri(c, 248, HORIZON + 26, -1);
+  return c;
+};
+
+const drawNanas = () => {
+  const c = new Canvas(WIDTH, HEIGHT);
+  c.sky(["#5AB0E8", "#86C6EE", "#B6DDF5"], HORIZON);
+  c.disc(40, 90, 16, "#FFF0A0");
+  for (let x = 0; x < WIDTH; x += 18) c.disc(x, HORIZON - 6, 12, x % 36 ? "#2C6E34" : "#245C2C", HORIZON);
+  c.ground(HORIZON, "#7A5230", "#6A4628");
+  for (let row = 0; row * 22 + HORIZON + 14 < HEIGHT; row++) {
+    for (let x = (row % 2) * 12 - 6; x < WIDTH; x += 24) {
+      const y = HORIZON + 14 + row * 22;
+      [[-6, 2], [6, 2], [-4, -1], [4, -1]].forEach(([dx, dy]) => c.rect(x + 3 + dx, y + dy, 6, 2, "#3E9A44"));
+      c.rect(x, y - 12, 8, 12, "#E8A62A");
+      c.px(x + 2, y - 9, "#B5741A");
+      c.px(x + 5, y - 5, "#B5741A");
+      c.px(x + 2, y - 3, "#B5741A");
+      [[-1, -17], [3, -19], [7, -17], [1, -15], [5, -15]].forEach(([dx, dy]) => c.rect(x + dx, y + dy, 2, 5, "#2F8A3A"));
+    }
+  }
+  return c;
+};
+
+const drawSenja = (night) => {
+  const c = new Canvas(WIDTH, HEIGHT);
+  if (night) {
+    c.sky(["#05081A", "#0B1030", "#141B45", "#1E2658"], HORIZON);
+    stars(c, 90, 210, 11);
+    c.disc(206, 80, 16, "#FFF2B0");
+    c.disc(213, 75, 14, "#05081A");
+  } else {
+    c.sky(["#2B1B4A", "#5A2A5E", "#A33F55", "#D9573A", "#F59A3A", "#FBC85A"], HORIZON);
+    c.disc(210, 200, 18, "#FFE08A");
+  }
+  const shade = night ? "#0E0A16" : "#2A1A22";
+  pesantrenSilhouette(c, 135, HORIZON, shade, "#FFB347");
+  c.tree(22, HORIZON, 90);
+  c.ground(HORIZON, night ? "#120C10" : "#2A1A1A", night ? "#0A0608" : "#221414");
+  return c;
+};
+
+const buildEpisode2Backgrounds = () => {
+  save("padepokan", drawPadepokan(false));
+  save("padepokan-1", drawPadepokan(true));
+  save("desa", drawDesa(0));
+  save("desa-1", drawDesa(1));
+  save("kembara", drawKembara());
+  save("kabut", drawKabut(0));
+  save("kabut-1", drawKabut(10));
+  save("aula", drawAula());
+  save("latihan", drawLatihan());
+  save("nanas", drawNanas());
+  save("senja", drawSenja(false));
+  save("malam", drawSenja(true));
+};
+
 mkdirSync(OUT_DIR, { recursive: true });
 buildPresenter();
 buildBackgrounds();
+buildEpisode2Backgrounds();
 console.log(`Pixel assets written to ${OUT_DIR}`);

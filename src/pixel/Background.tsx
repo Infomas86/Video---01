@@ -13,6 +13,10 @@ type Scene = {
   left: number;
   sky: string;
   ground: string;
+  // Alternates with `${id}-1.png` for a two-frame loop.
+  animated?: boolean;
+  // Number of 270px screens in a panorama that steps one screen at a time.
+  screens?: number;
 };
 
 const FULL_FRAME = {
@@ -59,8 +63,25 @@ const SCENES: Record<BackgroundId, Scene> = {
     sky: "#2497FD",
     ground: "#3E9B3E",
   },
+  padepokan: { ...FULL_FRAME, sky: "#0B1030", ground: "#4A3220", animated: true },
+  desa: { ...FULL_FRAME, sky: "#5AB0E8", ground: "#6DBB45", animated: true },
+  kembara: {
+    ...FULL_FRAME,
+    width: FULL_FRAME.width * 4,
+    sky: "#7EC4EE",
+    ground: "#4E9A3E",
+    screens: 4,
+  },
+  kabut: { ...FULL_FRAME, sky: "#05070F", ground: "#161A24", animated: true },
+  aula: { ...FULL_FRAME, sky: "#E9DCC0", ground: "#8C5A34" },
+  latihan: { ...FULL_FRAME, sky: "#86C9F2", ground: "#D9C49A" },
+  nanas: { ...FULL_FRAME, sky: "#5AB0E8", ground: "#7A5230" },
+  senja: { ...FULL_FRAME, sky: "#2B1B4A", ground: "#2A1A1A" },
+  malam: { ...FULL_FRAME, sky: "#05081A", ground: "#120C10" },
 };
 
+const ANIMATION_STEP_FRAMES = 10;
+const PAN_STEP_FRAMES = 165;
 const CLOUD_STEP_FRAMES = 6;
 const SKIES_WITH_CLOUDS: BackgroundId[] = ["pesantren"];
 
@@ -89,7 +110,12 @@ const Clouds: React.FC = () => {
 };
 
 export const Background: React.FC<{ id: BackgroundId }> = ({ id }) => {
-  const { width, height, top, left, sky, ground } = SCENES[id];
+  const frame = useCurrentFrame();
+  const { width, height, top, left, sky, ground, animated, screens } = SCENES[id];
+  const second = stepIndex(frame, ANIMATION_STEP_FRAMES) % 2 === 1;
+  const pan = screens
+    ? (stepIndex(frame, PAN_STEP_FRAMES) % screens) * FULL_FRAME.width
+    : 0;
 
   return (
     <AbsoluteFill style={{ background: sky }}>
@@ -103,17 +129,22 @@ export const Background: React.FC<{ id: BackgroundId }> = ({ id }) => {
           background: ground,
         }}
       />
-      <Img
-        src={staticFile(`pixel/${id}.png`)}
-        style={{
-          position: "absolute",
-          top,
-          left,
-          width,
-          height,
-          imageRendering: "pixelated",
-        }}
-      />
+      {/* Both loop frames stay mounted so switching never waits on a load. */}
+      {(animated ? ["", "-1"] : [""]).map((suffix) => (
+        <Img
+          key={suffix}
+          src={staticFile(`pixel/${id}${suffix}.png`)}
+          style={{
+            position: "absolute",
+            top,
+            left: left - pan,
+            width,
+            height,
+            imageRendering: "pixelated",
+            visibility: suffix && !second ? "hidden" : "visible",
+          }}
+        />
+      ))}
       {SKIES_WITH_CLOUDS.indexOf(id) >= 0 ? <Clouds /> : null}
     </AbsoluteFill>
   );

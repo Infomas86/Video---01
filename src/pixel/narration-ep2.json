@@ -1,0 +1,98 @@
+{
+  "audio": "pixel/ep2/voice.mp3",
+  "watermark": "pagarnusa_buana",
+  "level": 2,
+  "thumbnail": {
+    "background": "padepokan",
+    "kicker": "Kisah Sang Pendekar",
+    "lines": ["Gus", "Maksum"]
+  },
+  "bgm": {
+    "file": "pixel/audio/bgm-ep2.wav",
+    "volume": [
+      { "time": 0, "volume": 0.3 },
+      { "time": 7, "volume": 0.3 },
+      { "time": 11.5, "volume": 0.5 },
+      { "time": 16, "volume": 0.5 },
+      { "time": 16.7, "volume": 0.28 },
+      { "time": 125.4, "volume": 0.28 },
+      { "time": 125.9, "volume": 0.36 },
+      { "time": 129.6, "volume": 0.38 },
+      { "time": 133, "volume": 0 }
+    ]
+  },
+  "sfx": [
+    { "time": 13.16, "file": "pixel/audio/impact-hit.wav", "volume": 0.7 },
+    { "time": 13.16, "file": "pixel/audio/gong-8bit.wav", "volume": 0.5 },
+    { "time": 21.08, "file": "pixel/audio/blip.wav", "volume": 0.3 },
+    { "time": 74.12, "file": "pixel/audio/blip.wav", "volume": 0.3 },
+    { "time": 81.64, "file": "pixel/audio/blip.wav", "volume": 0.3 },
+    { "time": 98.38, "file": "pixel/audio/blip.wav", "volume": 0.3 },
+    { "time": 117.08, "file": "pixel/audio/blip.wav", "volume": 0.3 }
+  ],
+  "initialBackground": "padepokan",
+  "backgroundRules": [
+    { "background": "desa", "keywords": ["bernama lengkap"] },
+    { "background": "kembara", "keywords": ["sempat bersekolah"] },
+    { "background": "kabut", "keywords": ["Banyak kisah"] },
+    { "background": "tebuireng", "keywords": ["27 September"] },
+    { "background": "lirboyo", "keywords": ["3 Januari"] },
+    { "background": "aula", "keywords": ["resmi dibentuk"] },
+    { "background": "latihan", "keywords": ["memimpin Pagar Nusa"] },
+    { "background": "nanas", "keywords": ["kebun nanas"] },
+    { "background": "senja", "keywords": ["21 Januari"] },
+    { "background": "malam", "keywords": ["Sampai jumpa"] }
+  ],
+  "poses": [
+    { "start": 0, "pose": "attack" },
+    { "start": 7.75, "pose": "talking" },
+    { "start": 13.16, "pose": "attack" },
+    { "start": 16.68, "pose": "talking" }
+  ],
+  "impacts": [13.16],
+  "title": { "start": 13.16, "end": 16.22, "lines": ["GUS", "MAKSUM"] },
+  "fadeOutStart": 132.9,
+  "banners": [
+    { "start": 16.68, "label": "2", "title": "Masa Kecil" },
+    { "start": 21.08, "label": "2", "title": "8 Agustus 1944" },
+    { "start": 37.96, "label": "3", "title": "Sang Pengembara" },
+    { "start": 52.45, "label": "3", "title": "Penampilan Khas" },
+    { "start": 60.45, "label": "4", "title": "Kisah Sang Kiai" },
+    { "start": 74.12, "label": "5", "title": "27 September 1985" },
+    { "start": 81.64, "label": "5", "title": "3 Januari 1986" },
+    { "start": 86.89, "label": "5", "title": "Ketua Umum Pertama" },
+    { "start": 98.38, "label": "6", "title": "1986 - 2003" },
+    { "start": 110.13, "label": "6", "title": "Hidup untuk Silat" },
+    { "start": 117.08, "label": "7", "title": "21 Januari 2003" },
+    { "start": 130.14, "label": "", "title": "" }
+  ],
+  "captions": [
+    { "start": 0.0, "end": 7.18, "text": "Pernahkah kalian mendengar kisah seorang kiai berambut gondrong, bersarung setinggi lutut, dan selalu memakai bakiak?" },
+    { "start": 7.75, "end": 12.08, "text": "Beliau adalah pendekar, sekaligus ketua umum pertama Pagar Nusa." },
+    { "start": 12.42, "end": 16.22, "text": "Inilah kisah Gus Maksum, sang pendekar dari Lirboyo!" },
+    { "start": 16.68, "end": 20.57, "text": "Gus Maksum bernama lengkap Kiai Haji Abdullah Maksum Jauhari." },
+    { "start": 21.08, "end": 26.41, "text": "Beliau lahir di Kanigoro, Kras, Kediri, pada 8 Agustus 1944." },
+    { "start": 27.02, "end": 31.81, "text": "Beliau adalah cucu Kiai Haji Manaf Abdul Karim, pendiri Pondok Pesantren Lirboyo." },
+    { "start": 32.36, "end": 37.42, "text": "Sejak kecil, beliau belajar langsung kepada ayahandanya, Kiai Haji Abdullah Jauhari." },
+    { "start": 37.96, "end": 42.55, "text": "Gus Maksum sempat bersekolah di SD Kanigoro dan Madrasah Tsanawiyah Lirboyo." },
+    { "start": 43.0, "end": 45.76, "text": "Namun, jiwa pendekarnya memanggil." },
+    { "start": 46.22, "end": 52.03, "text": "Beliau memilih mengembara ke berbagai daerah, berguru ilmu silat, tenaga dalam, dan pengobatan." },
+    { "start": 52.45, "end": 55.83, "text": "Penampilannya pun khas: rambut gondrong, jenggot lebat," },
+    { "start": 56.18, "end": 60.05, "text": "sarung setinggi lutut, dan bakiak yang selalu menemani langkahnya." },
+    { "start": 60.45, "end": 62.41, "text": "Banyak kisah beredar tentang beliau." },
+    { "start": 62.83, "end": 67.02, "text": "Konon, rambutnya tak mempan dipotong, kecuali oleh sang ibunda." },
+    { "start": 67.45, "end": 73.61, "text": "Namun di balik semua cerita itu, Gus Maksum dikenal sangat tawaduk dan berbakti kepada orang tuanya." },
+    { "start": 74.12, "end": 81.26, "text": "Pada 27 September 1985, para kiai dan pendekar berkumpul di Pondok Pesantren Tebuireng, Jombang." },
+    { "start": 81.64, "end": 86.54, "text": "Pertemuan berlanjut pada 3 Januari 1986 di Lirboyo, Kediri." },
+    { "start": 86.89, "end": 94.21, "text": "Di sanalah Pagar Nusa resmi dibentuk, dan para peserta musyawarah langsung menunjuk Gus Maksum sebagai ketua umum pertama." },
+    { "start": 94.58, "end": 97.94, "text": "Beliau dikukuhkan oleh Gus Dur dan Kiai Haji Achmad Siddiq." },
+    { "start": 98.38, "end": 103.7, "text": "Gus Maksum memimpin Pagar Nusa dari tahun 1986 hingga 2003." },
+    { "start": 104.11, "end": 109.73, "text": "Beliau selalu sejalan dengan garis Nahdlatul Ulama, namun tak pernah mau duduk di kursi jabatan." },
+    { "start": 110.13, "end": 112.57, "text": "Hidupnya benar-benar untuk pencak silat." },
+    { "start": 112.99, "end": 116.59, "text": "Bahkan kebun nanas miliknya pun beliau serahkan untuk Pagar Nusa." },
+    { "start": 117.08, "end": 121.75, "text": "Pada 21 Januari 2003, Gus Maksum wafat di Kanigoro," },
+    { "start": 122.07, "end": 125.49, "text": "dan dimakamkan di pemakaman keluarga Pondok Pesantren Lirboyo." },
+    { "start": 125.88, "end": 129.65, "text": "Semangatnya terus hidup di dada setiap pendekar Pagar Nusa!" },
+    { "start": 130.14, "end": 132.9, "text": "Sampai jumpa di kisah sejarah selanjutnya." }
+  ]
+}

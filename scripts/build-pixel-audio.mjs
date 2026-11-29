@@ -9,7 +9,6 @@ const OUT_DIR = join(
   "../public/pixel/audio",
 );
 const RATE = 22050;
-const BGM_SECONDS = 121;
 
 const buffer = (seconds) => new Float32Array(Math.ceil(seconds * RATE));
 const midiToHz = (midi) => 440 * 2 ** ((midi - 69) / 12);
@@ -91,19 +90,33 @@ const CHORDS = [0, 0, 2, 1];
 const DRUM_LIGHT = [0, 8];
 const DRUM_FULL = [0, 3, 6, 8, 11, 12, 14];
 
-// Layers enter and leave to follow the storyboard's arc.
-const getLayers = (t) => {
+const FULL = { arp: 0.8, bass: 1, lead: 1, drum: DRUM_FULL, gong: 1 };
+const BODY = { arp: 0.6, bass: 0.7, drum: DRUM_LIGHT, gong: 0.7 };
+
+// Layers enter and leave to follow each episode's storyboard arc.
+const getLayersEp1 = (t) => {
   if (t < 8) return { arp: 0.5, gong: 1 };
   if (t < 15) return { arp: 0.7, bass: 0.7, drum: DRUM_LIGHT, gong: 1 };
-  if (t < 20.4) return { arp: 0.8, bass: 1, lead: 1, drum: DRUM_FULL, gong: 1 };
-  if (t < 105) return { arp: 0.6, bass: 0.7, drum: DRUM_LIGHT, gong: 0.7 };
-  if (t < 115.6) return { arp: 0.8, bass: 1, lead: 1, drum: DRUM_FULL, gong: 1 };
+  if (t < 20.4) return FULL;
+  if (t < 105) return BODY;
+  if (t < 115.6) return FULL;
   return { arp: 0.5, gong: 1 };
 };
 
-const buildBgm = () => {
-  const out = buffer(BGM_SECONDS);
-  const steps = Math.floor(BGM_SECONDS / STEP);
+const getLayersEp2 = (t) => {
+  if (t < 7.75) return { arp: 0.5, gong: 1 };
+  if (t < 13.16) return { arp: 0.7, bass: 0.7, drum: DRUM_LIGHT, gong: 1 };
+  if (t < 16.68) return FULL;
+  if (t < 117) return BODY;
+  // No drums while the narration tells of his passing.
+  if (t < 125.88) return { arp: 0.5, bass: 0.5, gong: 0.7 };
+  if (t < 129.65) return FULL;
+  return { arp: 0.5, gong: 1 };
+};
+
+const buildBgm = (name, seconds, getLayers) => {
+  const out = buffer(seconds);
+  const steps = Math.floor(seconds / STEP);
 
   for (let step = 0; step < steps; step++) {
     const t = step * STEP;
@@ -167,7 +180,7 @@ const buildBgm = () => {
     }
   }
 
-  writeWav("bgm-8bit-traditional-epic", out);
+  writeWav(name, out);
 };
 
 const buildSfx = () => {
@@ -192,9 +205,18 @@ const buildSfx = () => {
   tone(blip, { start: 0, dur: 0.08, hz: 660, vol: 0.5, duty: 0.25, decay: 1 });
   tone(blip, { start: 0.08, dur: 0.11, hz: 990, vol: 0.5, duty: 0.25, decay: 2 });
   writeWav("blip", blip);
+
+  // Level select "start": a rising arpeggio that lands on a held note.
+  const confirm = buffer(0.6);
+  [523, 659, 784].forEach((hz, index) =>
+    tone(confirm, { start: index * 0.06, dur: 0.06, hz, vol: 0.5, duty: 0.25, decay: 1 }),
+  );
+  tone(confirm, { start: 0.18, dur: 0.4, hz: 1047, vol: 0.5, duty: 0.25, decay: 3 });
+  writeWav("confirm", confirm);
 };
 
 mkdirSync(OUT_DIR, { recursive: true });
-buildBgm();
+buildBgm("bgm-8bit-traditional-epic", 121, getLayersEp1);
+buildBgm("bgm-ep2", 137, getLayersEp2);
 buildSfx();
 console.log(`Pixel audio written to ${OUT_DIR}`);

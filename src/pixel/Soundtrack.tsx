@@ -1,7 +1,10 @@
 import { Audio, interpolate, Sequence, staticFile } from "remotion";
-import { narration } from "./narration";
+import { Narration } from "./narration";
 
-export const Soundtrack: React.FC<{ fps: number }> = ({ fps }) => {
+export const Soundtrack: React.FC<{ fps: number; narration: Narration }> = ({
+  fps,
+  narration,
+}) => {
   const { audio, bgm, sfx } = narration;
   const bgmTimes = bgm.volume.map(({ time }) => time * fps);
   const bgmVolumes = bgm.volume.map(({ volume }) => volume);

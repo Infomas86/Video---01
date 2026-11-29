@@ -8,7 +8,7 @@ export const { fontFamily: headingFont } = loadHeadingFont("normal", {
   weights: ["400"],
   subsets: ["latin"],
 });
-const { fontFamily: bodyFont } = loadBodyFont("normal", {
+export const { fontFamily: bodyFont } = loadBodyFont("normal", {
   weights: ["400"],
   subsets: ["latin"],
 });
